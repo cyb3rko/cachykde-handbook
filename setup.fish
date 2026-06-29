@@ -265,6 +265,8 @@ if not is_command wg
 end
 
 if test -e /etc/wireguard/wg0.conf
+  sudo chown root:root /etc/wireguard/wg0.conf
+  sudo chmod 600 /etc/wireguard/wg0.conf
   if not sudo systemctl status wg-quick@wg0.service | grep -q "wg-quick@.service; enabled;"
     print "=== Configuring Wireguard auto-connect... ==="
     sudo systemctl enable --now wg-quick@wg0.service
@@ -389,6 +391,9 @@ net.ipv6.conf.all.use_tempaddr = 2
 net.ipv6.conf.default.use_tempaddr = 2" | sudo tee -a /etc/sysctl.d/40-ipv6.conf > /dev/null
 end
 
+# Increase maximum shader cache size
+download https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/gaming/gaming.conf ~/.config/environment.d/gaming.conf
+
 # Configure Deadline I/O scheduler: https://wiki.cachyos.org/configuration/general_system_tweaks/#adios-io-scheduler
 if not test -e /etc/udev/rules.d/60-ioschedulers.rules
   print "=== Configuring ADIOS I/O scheduler ==="
@@ -457,6 +462,7 @@ if is_command coolercontrol
   print "=== Removing 'coolercontrol'... ==="
   sudo systemctl disable --now coolercontrold
   uninstall coolercontrol
+  uninstall coolercontrold
 end
 
 if not pacman -Q ttf-twemoji-color > /dev/null 2>&1
@@ -506,6 +512,12 @@ print "=== Installing codium extensions... ==="
 # Save currently installed extensions with:
 # codium --list-extensions > vscodium/extensions.txt
 fetch https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/vscodium/extensions.txt | xargs -L 1 codium --install-extension
+
+# database management tool: https://dbeaver.com
+if not is_command dbeaver
+  print "=== Installing DBeaver... ==="
+  install_repo dbeaver
+end
 
 # Arch Linux update helper: https://github.com/CachyOS/cachy-update
 if not is_command arch-update

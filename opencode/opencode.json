@@ -15,49 +15,12 @@
     }
   },
   "plugin": [
-    "opencode-smart-voice-notify@latest",
-    "@tarquinen/opencode-dcp@latest"
+    "@mohak34/opencode-notifier@latest",
+    "@tarquinen/opencode-dcp@latest",
+    "superpowers@git+https://github.com/obra/superpowers.git"
   ],
-  "provider": {
-  	"zai-coding-plan": {
-      "models": {
-  	    "glm-5": {
-  	      "limit": {
-  	        "context": 95000,
-  	        "output": 8192
-  	      }
-  	    }
-  	  }
-  	}
-  },
-  "disabled_providers": [
-    "alibaba",
-    "alibaba-cn",
-    "amazon-bedrock",
-    "azure",
-    "azure-cognitive-services",
-    "bailing",
-    "cloudflare-ai-gateway",
-    "cloudflare-workers-ai",
-    "deepseek",
-    "iflowcn",
-    "jiekou",
-    "minimax-cn",
-    "minimax-cn-coding-plan",
-    "modelscope",
-    "moonshotai-cn",
-    "nvidia",
-    "ovhcloud",
-    "poe",
-    "sap-ai-core",
-    "siliconflow-cn",
-    "upstage",
-    "v0",
-    "vercel",
-    "xai",
-    "xiaomi",
-    "zai",
-    "zhipuai",
-    "zhipuai-coding-plan"
+  "enabled_providers": [
+    "openrouter",
+    "zai-coding-plan"
   ]
 }

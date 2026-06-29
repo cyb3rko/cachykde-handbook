@@ -10,9 +10,11 @@ function setabbreviations
   alias nano="micro"
   alias sshs="sshs --config ~/.ssh/config"
 
-  abbr wsensor "watch -d -n 1 sensors"
   abbr dns-restart "sudo systemctl restart systemd-resolved"
+  abbr exif-fix "exiftool '-FileModifyDate<DateTimeOriginal' '-FileCreateDate<DateTimeOriginal' -overwrite_original"
   abbr git-repo "xdg-open $(git remote get-url origin 2>/dev/null) >/dev/null 2>&1"
+  abbr wsensor "watch -d -n 1 sensors"
+
   alias sync "rclone bisync Filen.io: ~/Filen/ --checkers 16 --transfers 8 --fast-list --check-access --links --remove-empty-dirs --exclude-from ~/.config/rclone/EXCLUDE_LIST.txt --progress"
   alias resync "rclone bisync Filen.io: ~/Filen/ --verbose --checkers 16 --transfers 8 --fast-list --check-access --links --remove-empty-dirs --exclude-from ~/.config/rclone/EXCLUDE_LIST.txt --progress --resync"
 

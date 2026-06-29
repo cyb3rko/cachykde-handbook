@@ -1,0 +1,10 @@
+{
+  "sounds": {
+    "permission": "/home/niko/.config/opencode/custom-notification.mp3",
+    "complete": "/home/niko/.config/opencode/custom-notification.mp3",
+    "subagent_complete": "/home/niko/.config/opencode/custom-notification.mp3",
+    "question": "/home/niko/.config/opencode/custom-notification.mp3"
+  },
+  "showSessionTitle": true,
+  "suppressWhenFocused": false
+}

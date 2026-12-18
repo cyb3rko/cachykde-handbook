@@ -1,0 +1,11 @@
+#!/usr/sbin/nft -f
+# Placed at /etc/nftables/ipv6guard.nft
+
+table inet ipv6guard {
+    chain output {
+        type filter hook output priority 0; policy accept;
+        oifname "lo" accept
+        oifname "pr-*" accept
+        meta nfproto ipv6 drop
+    }
+}

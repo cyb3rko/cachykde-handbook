@@ -1,0 +1,434 @@
+[accessibility]
+ui_scale = 1.2000000104308128
+
+[bar.default]
+capsule = true
+capsule_thickness = 0.5999999903142452
+center = [ "control-center", "clock", "media" ]
+end = [
+    "tray",
+    "notifications",
+    "clipboard",
+    "keysmith",
+    "volume",
+    "brightness",
+    "battery",
+    "bluetooth",
+    "network",
+    "bar_3",
+    "privacy",
+    "session"
+]
+margin_ends = 10
+padding = 20
+radius = 28
+scale = 1.2000000104308128
+start = [ "group:g1", "group:g2", "workspaces" ]
+thickness = 45
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "launcher" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "widget_2", "widget", "wallpaper", "bar", "bar_2" ]
+    opacity = 1.0
+    padding = 6.0
+
+[control_center]
+width = 1000
+
+[dock]
+concave_edge_corners = false
+enabled = true
+icon_size = 55
+launcher_position = "start"
+pinned = [ "helium", "brave-origin-beta", "dev.noctalia.luciole", "kitty", "signal", "io.element.Element", "codium" ]
+radius = 28
+show_dots = true
+
+[hooks]
+session_locked = "ffplay -autoexit -nodisp -af \"volume=1.5\" ~/.config/umbriel/ui-lock.mp3"
+session_unlocked = "ffplay -autoexit -nodisp -af \"volume=2\" ~/.config/umbriel/ui-unlock.mp3"
+
+[lockscreen]
+blur_intensity = 0.7499999832361937
+transition = [ "crt", "honeycomb", "melt", "stripes", "wipe", "zoom" ]
+transition_duration = 1000
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-widget-0000000000000004",
+    "lockscreen-widget-0000000000000005",
+    "lockscreen-widget-0000000000000006",
+    "lockscreen-widget-0000000000000007"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 128.0
+    box_width = 896.0
+    cx = 1531.0
+    cy = 896.0
+    output = "DP-1"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 128.0
+    box_width = 912.0
+    cx = 1536.0
+    cy = 896.0
+    output = "DP-2"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    box_height = 128.0
+    box_width = 896.0
+    cx = 1536.0
+    cy = 896.0
+    output = "HDMI-A-2"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 128.0
+    box_width = 384.0
+    cx = 1536.0
+    cy = 448.0
+    output = "HDMI-A-2"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        clock_style = "digital"
+        format = "%T"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 192.0
+    box_width = 512.0
+    cx = 1536.0
+    cy = 1600.0
+    output = "HDMI-A-2"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        bands = 32
+        show_wave = false
+        show_when_idle = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 48.0
+    box_width = 384.0
+    cx = 1536.0
+    cy = 528.0
+    output = "HDMI-A-2"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        background = false
+        clock_style = "digital"
+        color = "on_surface_variant"
+        format = "%F  %Z (%z)"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 128.0
+    box_width = 384.0
+    cx = 1536.0
+    cy = 448.0
+    output = "DP-2"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background = false
+        clock_style = "digital"
+        format = "%T"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000005]
+    box_height = 48.0
+    box_width = 384.0
+    cx = 1536.0
+    cy = 528.0
+    output = "DP-2"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000005.settings]
+        background = false
+        clock_style = "digital"
+        color = "on_surface_variant"
+        format = "%F  %Z (%z)"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
+    box_height = 128.0
+    box_width = 384.0
+    cx = 1536.0
+    cy = 384.0
+    output = "DP-1"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
+        background = false
+        clock_style = "digital"
+        format = "%T"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
+    box_height = 48.0
+    box_width = 384.0
+    cx = 1536.0
+    cy = 464.0
+    output = "DP-1"
+    placement_height = 1728.0
+    placement_width = 3072.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
+        background = false
+        clock_style = "digital"
+        color = "on_surface_variant"
+        format = "%F  %Z (%z)"
+
+[plugin_settings."andrewdems/vpn-manager"]
+auto_disconnect_on_trusted = false
+panel_placement = "floating"
+stable_checks = 2
+trust_all_ethernet = false
+
+[plugin_settings."h-jangra/keyviz"]
+badge_style = "accent"
+font_size = "large"
+overlay_position = "top_center"
+padding = 4
+show_modifiers_only = true
+timeout_ms = 1000
+
+[plugin_settings."mhdomer/kumacat"]
+panel_placement = "floating"
+
+[plugin_settings."noctalia/umbriel-companion"]
+panel_placement = "floating"
+
+[plugin_settings."prponkshe/umbriel-displays"]
+panel_placement = "floating"
+
+[plugins]
+enabled = [
+    "prponkshe/umbriel-displays",
+    "tordex/xwayland",
+    "noctalia/umbriel-companion",
+    "vn1k/cursor",
+    "nightwatch75/keysmith",
+    "andrewdems/vpn-manager",
+    "alexander/screen-toolkit"
+]
+
+[shell]
+clipboard_history_max_entries = 20
+corner_radius_scale = 1.5000000223517418
+external_ip_enabled = true
+lang = "de"
+password_style = "random"
+polkit_agent = true
+screen_time_enabled = true
+settings_window_translucent = true
+telemetry_enabled = true
+
+    [shell.panel]
+    control_center_placement = "floating"
+
+    [shell.screen_corners]
+    enabled = true
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 0.0
+    enabled = false
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+    [shell.window_switcher]
+    current_workspace_only = true
+    mru = true
+    style = "compact"
+
+[theme]
+builtin = "Eldritch"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kitty", "qt", "umbriel" ]
+
+[wallpaper.default]
+path = "/home/niko/Bilder/Wallpapers/OLED/scenic-moon-5120x2880-11273.jpg"
+
+[wallpaper.last]
+path = "/home/niko/Bilder/Wallpapers/OLED/scenic-moon-5120x2880-11273.jpg"
+
+[wallpaper.monitors.DP-1]
+path = "/home/niko/Bilder/Wallpapers/OLED/scenic-moon-5120x2880-11273.jpg"
+
+[wallpaper.monitors.DP-2]
+path = "/home/niko/Bilder/Wallpapers/OLED/scenic-moon-5120x2880-11273.jpg"
+
+[wallpaper.monitors.HDMI-A-2]
+path = "/home/niko/Bilder/Wallpapers/OLED/scenic-moon-5120x2880-11273.jpg"
+
+[widget.bar]
+type = "prponkshe/umbriel-displays:bar"
+
+[widget.bar_2]
+type = "noctalia/umbriel-companion:bar"
+
+[widget.bar_3]
+type = "andrewdems/vpn-manager:bar"
+
+[widget.clock]
+format = "%F  %T  %Z (%z)"
+
+[widget.keysmith]
+type = "nightwatch75/keysmith:keysmith"
+
+[widget.media]
+hide_when_idle = true
+hide_when_no_media = true
+rotate_album_art = true
+show_progress = true
+
+[widget.widget]
+type = "vn1k/cursor:widget"
+
+[widget.widget_2]
+enable_scroll = false
+type = "alexander/screen-toolkit:widget"

@@ -1,0 +1,13 @@
+**/venv/
+**/.venv/
+**/.ruff_cache/
+**/__pycache__/
+**/.gradle/
+**/.cache/
+**/node_modules/
+**/.next/
+**/public/flags/
+**/generated/prisma/
+Programming/Android/**/build/
+**/.cxx/
+**/.kotlin/

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Placed at /etc/NetworkManager/dispatcher.d/90-ipv6guard
+interface="$1"
+action="$2"
+
+case "$interface" in pr-*) ;; *) exit 0 ;; esac
+
+case "$action" in
+    up)
+        nft delete table inet ipv6guard 2>/dev/null
+        nft -f /etc/nftables/ipv6guard.nft
+        ;;
+    down)
+        if ! ip -o link show | awk -F': ' '{print $2}' | grep -q '^pr-'; then
+            nft delete table inet ipv6guard 2>/dev/null
+        fi
+        ;;
+esac

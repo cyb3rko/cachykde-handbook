@@ -159,10 +159,43 @@ sudo ufw enable
 # run driver auto-install
 chwd -a
 
+if not is_command gnome-keyring-daemon
+  print "=== Installing gnome-keyring... ==="
+  install_repo gnome-keyring
+end
+
+# disable the kwallet subsystem
+if not grep -q "Enabled=false" ~/.config/kwalletrc
+  print "=== Disabling kwallet... ==="
+  touch ~/.config/kwalletrc
+  if not grep -q "\[Wallet\]" ~/.config/kwalletrc
+    echo "[Wallet]" >> ~/.config/kwalletrc
+  end
+  echo "Enabled=false" >> ~/.config/kwalletrc
+end
+
+# disable the kwallet PAM autostart
+if sudo test -e /etc/xdg/autostart/pam_kwallet_init.desktop
+  print "=== Disabling kwallet PAM autostart... ==="
+  sudo mv /etc/xdg/autostart/pam_kwallet_init.desktop /etc/xdg/autostart/pam_kwallet_init.desktop.disabled
+end
+
+# add gnome-keyring unlock to PAM
+if not sudo grep -q "pam_gnome_keyring.so" /etc/pam.d/system-local-login
+  print "=== Adding gnome-keyring to PAM... ==="
+  sudo sed -i '/^auth.*system-login/a auth      optional    pam_gnome_keyring.so' /etc/pam.d/system-local-login
+  sudo sed -i '/^session.*system-login/a session   optional    pam_gnome_keyring.so auto_start' /etc/pam.d/system-local-login
+end
+
 # configure fprint enrollment rules
 if not sudo test -e /etc/polkit-1/rules.d/50-net.reactivated.fprint.device.enroll.rules
   print "=== Configuring fprint enrollment rules... ==="
   download_sudo https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/fprint/50-net.reactivated.fprint.device.enroll.rules /etc/polkit-1/rules.d/50-net.reactivated.fprint.device.enroll.rules
+end
+# add fprint auth to PAM
+if not sudo grep -q "pam_fprintd.so" /etc/pam.d/system-local-login
+  print "=== Configuring fprint for system local login... ==="
+  sudo sed -i "2a auth      sufficient pam_fprintd.so" /etc/pam.d/system-local-login
 end
 
 replace /etc/conf.d/wireless-regdom '#WIRELESS_REGDOM="DE"' 'WIRELESS_REGDOM="DE"'
@@ -323,10 +356,12 @@ if test -e ~/.config/zoomus.conf
   print "=== Configuring Zoom client... ==="
   replace ~/.config/zoomus.conf "autoPlayGif=false" "autoPlayGif=true"
   replace ~/.config/zoomus.conf "captureHDCamera=false" "captureHDCamera=true"
+  replace ~/.config/zoomus.conf "com.zoom.client.theme.mode=[0-9]" "com.zoom.client.theme.mode=3"
   replace ~/.config/zoomus.conf "playSoundForNewMessage=false" "playSoundForNewMessage=true"
   replace ~/.config/zoomus.conf "showSystemTitlebar=false" "showSystemTitlebar=true"
   replace ~/.config/zoomus.conf "timeFormat12HoursEnable=true" "timeFormat12HoursEnable=false"
   replace ~/.config/zoomus.conf "useSystemTheme=false" "useSystemTheme=true"
+  replace ~/.config/zoomus.conf "waylandDesktopNotifications=false" "waylandDesktopNotifications=true"
 end
 
 # file search tool: https://github.com/cboxdoerfer/fsearch
@@ -417,7 +452,7 @@ if not is_customized /etc/ssh/ssh_config
 end
 
 print "=== Configuring SSH connections configuration... ==="
-download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/config.enc ~/.ssh/config
+download https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/config ~/.ssh/config
 
 print "=== Setting up SSH keys... ==="
 if not test -e ~/.ssh/id_aur
@@ -427,6 +462,10 @@ end
 if not test -e ~/.ssh/id_ed25519_hetzner
   download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/id_ed25519_hetzner.enc ~/.ssh/id_ed25519_hetzner
   download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/id_ed25519_hetzner.pub.enc ~/.ssh/id_ed25519_hetzner.pub
+end
+if not test -e ~/.ssh/id_ed25519_contabo
+  download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/id_ed25519_contabo.enc ~/.ssh/id_ed25519_contabo
+  download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/id_ed25519_contabo.pub.enc ~/.ssh/id_ed25519_contabo.pub
 end
 if not test -e ~/.ssh/id_ed25519
   download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/id_ed25519.enc ~/.ssh/id_ed25519
@@ -438,6 +477,20 @@ end
 if not test -e ~/.ssh/nk_ed25519_sk_ol.pub
   download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/ssh/nk_ed25519_sk_ol.pub.enc ~/.ssh/nk_ed25519_sk_ol.pub
 end
+
+sudo chown -R $USER:$USER ~/.ssh
+# set restrictive SSH files permissions:
+#   directory:    700, traversible
+#   config files: 600, easily editable
+#   private keys: 400, read-only
+#   public keys:  644, read-only, writable by owner
+sudo chmod 700 ~/.ssh/
+sudo chmod 400 ~/.ssh/*
+sudo chmod 644 ~/.ssh/*.pub
+test -f ~/.ssh/authorized_keys; and sudo chmod 600 ~/.ssh/authorized_keys
+test -f ~/.ssh/config; and sudo chmod 600 ~/.ssh/config
+test -f ~/.ssh/known_hosts; and sudo chmod 600 ~/.ssh/known_hosts
+test -f ~/.ssh/known_hosts.old; and sudo chmod 600 ~/.ssh/known_hosts.old
 
 # SSH connection manager: https://github.com/quantumsheep/sshs
 if not is_command sshs
@@ -617,10 +670,19 @@ end
 if not is_command rclone
   print "=== Installing rclone... ==="
   install_repo rclone
-  mkdir ~/Filen
+  mkdir -p ~/Filen
   touch ~/Filen/RCLONE_TEST
   download_encrypted https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/rclone/rclone.conf.enc ~/.config/rclone/rclone.conf
   download https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/rclone/EXCLUDE_LIST.txt ~/.config/rclone/EXCLUDE_LIST.txt
+end
+
+# Filen desktop client: https://filen.io
+if not is_command filen-desktop
+  print "=== Installing Filen desktop client... ==="
+  install_aur filen-desktop-bin
+  mkdir -p ~/Filen
+  download https://raw.githubusercontent.com/cyb3rko/cachykde-handbook/refs/heads/main/file-sync/filen/.filenignore ~/Filen/.filenignore
+  sudo ln -sf /usr/bin/rclone /usr/lib/filen-desktop/app.asar.unpacked/bin/rclone-linux-amd64
 end
 
 # Linux onedrive sync client: https://github.com/abraunegg/onedrive
